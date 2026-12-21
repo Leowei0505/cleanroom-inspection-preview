@@ -1,0 +1,26 @@
+/* Inspection navigation follows the portrait coordinate system on touch screens. */
+@media (orientation: landscape) and (pointer: coarse) {
+  .navigation-host--inspection {
+    position: fixed;
+    z-index: 25;
+    top: var(--inspection-nav-top, 100dvh);
+    left: var(--inspection-nav-left, 0px);
+    width: 100dvh;
+    height: 100dvw;
+    transform: rotate(var(--inspection-nav-rotation, -90deg));
+    transform-origin: top left;
+    pointer-events: none;
+  }
+  .navigation-host--inspection .bottom-navigation--inspection {
+    position: absolute;
+    top: auto;
+    bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)));
+    left: 50%;
+    width: min(340px, calc(100% - 24px));
+    transform: translateX(-50%);
+    pointer-events: auto;
+  }
+  html:is([lang="en"], [lang="vi"]) .navigation-host--inspection .bottom-navigation--inspection {
+    width: min(580px, calc(100% - 24px));
+  }
+}
